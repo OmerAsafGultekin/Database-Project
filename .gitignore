@@ -1,0 +1,28 @@
+# Local planning and agent files
+ROADMAP.md
+PROMPT.md
+
+# Environment and secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# PostgreSQL local data
+postgres_data/
+
+# Data files (downloaded at runtime if missing)
+data/*.csv
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
