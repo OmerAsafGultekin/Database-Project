@@ -88,6 +88,18 @@ def fetch_model_runs(limit: int = 20) -> pd.DataFrame:
 
 def fetch_high_risk_customers(min_prob: float = 0.5, limit: int = 100) -> pd.DataFrame:
     sql = """
+        WITH latest_predictions AS (
+            SELECT DISTINCT ON (customer_id)
+                prediction_id,
+                customer_id,
+                run_id,
+                churn_probability,
+                predicted_churn,
+                risk_level,
+                predicted_at
+            FROM churn_predictions
+            ORDER BY customer_id, predicted_at DESC, prediction_id DESC
+        )
         SELECT
             p.prediction_id,
             p.customer_id,
@@ -100,7 +112,7 @@ def fetch_high_risk_customers(min_prob: float = 0.5, limit: int = 100) -> pd.Dat
             p.risk_level,
             m.model_name,
             p.predicted_at
-        FROM churn_predictions p
+        FROM latest_predictions p
         INNER JOIN customers c ON p.customer_id = c.customer_id
         INNER JOIN service_usage s ON p.customer_id = s.customer_id
         LEFT JOIN model_runs m ON p.run_id = m.run_id
